@@ -55,13 +55,9 @@ xsdata_attrs = "xsdata_attrs.hooks.class_type"
 cli = ["xsdata[cli]>=26.11"]
 docs = [
     "mkdocs<2",
-    "mkdocs-gen-files",
-    "mkdocs-literate-nav",
     "mkdocs-material",
     "mkdocs-minify-plugin",
     "mkdocstrings[python]",
-    "markdown-exec[ansi]",
-    "pymdownx-superfence-filter-lines",
 ]
 lxml = ["xsdata[lxml]>=26.11"]
 soap = ["xsdata[soap]>=26.11"]
