@@ -1,12 +1,9 @@
 from datetime import datetime
 from unittest import TestCase
 
-
 from tests.fixtures.common import TypeC
-from xsdata_attrs.bindings import XmlParser
-from xsdata_attrs.bindings import XmlSerializer
-from xsdata_attrs.compat import AnyElement
-from xsdata_attrs.compat import DerivedElement
+from xsdata_attrs.bindings import XmlParser, XmlSerializer
+from xsdata_attrs.compat import AnyElement, DerivedElement
 
 
 class BindingsTests(TestCase):

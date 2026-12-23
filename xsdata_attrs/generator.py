@@ -1,11 +1,7 @@
-from typing import Dict
-from typing import Optional
-
 from xsdata.codegen.models import Attr, Class
 from xsdata.formats.dataclass.filters import Filters
 from xsdata.formats.dataclass.generator import DataclassGenerator
-from xsdata.models.config import GeneratorConfig
-from xsdata.models.config import OutputFormat
+from xsdata.models.config import GeneratorConfig, OutputFormat
 
 
 class AttrsGenerator(DataclassGenerator):
@@ -41,14 +37,14 @@ class AttrsFilters(Filters):
         self,
         obj: Class,
         attr: Attr,
-        parent_namespace: Optional[str],
+        parent_namespace: str | None,
     ) -> str:
         """Return the field definition with any extra metadata."""
         result = super().field_definition(obj, attr, parent_namespace)
         return result.replace("field(", "attr.ib(")
 
     @classmethod
-    def build_import_patterns(cls) -> Dict[str, Dict]:
+    def build_import_patterns(cls) -> dict[str, dict]:
         """Build import search patterns."""
         patterns = {"attr": {"__module__": [" attr.ib", "@attr.s"]}}
         patterns.update(super().build_import_patterns())
