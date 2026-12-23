@@ -3,7 +3,7 @@ from typing import Any, Generic, TypeVar
 
 import attr
 from xsdata.exceptions import XmlContextError
-from xsdata.formats.dataclass.compat import ClassType
+from xsdata.formats.dataclass.compat import ClassType, class_types
 from xsdata.formats.dataclass.models.elements import XmlType
 
 T = TypeVar("T", bound=object)
@@ -111,3 +111,6 @@ class Attrs(ClassType):
             return factory
 
         return choice.get("default")
+
+
+class_types.register("attrs", Attrs())
