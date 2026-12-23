@@ -1,7 +1,7 @@
 from collections.abc import Iterator
 from typing import Any, Generic, TypeVar
 
-import attr
+from attrs import NOTHING, Factory, define, field, fields, has
 from xsdata.exceptions import XmlContextError
 from xsdata.formats.dataclass.compat import ClassType, class_types
 from xsdata.formats.dataclass.models.elements import XmlType
@@ -9,7 +9,7 @@ from xsdata.formats.dataclass.models.elements import XmlType
 T = TypeVar("T", bound=object)
 
 
-@attr.s
+@define(slots=False)
 class AnyElement:
     """Generic model to bind xml document data to wildcard fields.
 
@@ -21,16 +21,16 @@ class AnyElement:
         attributes: The element's key-value attribute mappings.
     """
 
-    qname: str | None = attr.ib(default=None)
-    text: str | None = attr.ib(default=None)
-    tail: str | None = attr.ib(default=None)
-    children: list[object] = attr.ib(factory=list, metadata={"type": XmlType.WILDCARD})
-    attributes: dict[str, str] = attr.ib(
+    qname: str | None = field(default=None)
+    text: str | None = field(default=None)
+    tail: str | None = field(default=None)
+    children: list[object] = field(factory=list, metadata={"type": XmlType.WILDCARD})
+    attributes: dict[str, str] = field(
         factory=dict, metadata={"type": XmlType.ATTRIBUTES}
     )
 
 
-@attr.s
+@define(slots=False)
 class DerivedElement(Generic[T]):
     """Generic model wrapper for type substituted elements.
 
@@ -42,9 +42,9 @@ class DerivedElement(Generic[T]):
         type: The real xsi:type
     """
 
-    qname: str = attr.ib()
-    value: T = attr.ib()
-    type: str | None = attr.ib(default=None)
+    qname: str = field()
+    value: T = field()
+    type: str | None = field(default=None)
 
 
 class Attrs(ClassType):
@@ -62,7 +62,7 @@ class Attrs(ClassType):
 
     def is_model(self, obj: Any) -> bool:
         """Return whether the given value is binding model."""
-        return attr.has(obj if isinstance(obj, type) else type(obj))
+        return has(obj if isinstance(obj, type) else type(obj))
 
     def verify_model(self, obj: Any):
         """Verify the given value is a binding model.
@@ -82,25 +82,25 @@ class Attrs(ClassType):
             obj = type(obj)
 
         # Emulate dataclasses fields ordering
-        fields = {}
+        result = {}
         for b in obj.__mro__[-1:0:-1]:
             if self.is_model(b):
                 for f in self.get_fields(b):
-                    fields[f.name] = f
+                    result[f.name] = f
 
-        for f in attr.fields(obj):
-            fields[f.name] = f
+        for f in fields(obj):
+            result[f.name] = f
 
-        yield from fields.values()
+        yield from result.values()
 
     def default_value(self, field: Any, default: Any | None = None) -> Any:
         """Return the default value or factory of the given model field."""
         res = field.default
-        if res is attr.NOTHING:
+        if res is NOTHING:
             return default
 
-        if isinstance(res, attr.Factory):  # type: ignore
-            return res.factory  # type: ignore
+        if isinstance(res, Factory):  # type: ignore
+            return res.factory
 
         return res
 
