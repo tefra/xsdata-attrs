@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import List
 
 import attr
 
@@ -18,5 +17,5 @@ class TypeB(TypeA):
 
 @attr.s(auto_attribs=True)
 class TypeC(TypeB):
-    four: List[datetime] = attr.ib(factory=list, metadata={"format": "%d %B %Y %H:%M"})
+    four: list[datetime] = attr.ib(factory=list, metadata={"format": "%d %B %Y %H:%M"})
     any: object = attr.ib(default=None, metadata={"type": "Wildcard"})

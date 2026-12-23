@@ -7,9 +7,7 @@ from xsdata.formats.dataclass.compat import class_types
 
 from tests.fixtures.common import TypeC
 from xsdata_attrs.bindings import XmlContext
-from xsdata_attrs.compat import AnyElement
-from xsdata_attrs.compat import Attrs
-from xsdata_attrs.compat import DerivedElement
+from xsdata_attrs.compat import AnyElement, Attrs, DerivedElement
 
 
 class AttrsTests(TestCase):
@@ -55,7 +53,7 @@ class AttrsTests(TestCase):
         self.assertEqual(expected, tuple(map(get_name, from_type)))
 
     def test_default_value(self):
-        fields = self.class_type.get_fields(TypeC)
+        fields = tuple(self.class_type.get_fields(TypeC))
 
         self.assertIsNone(self.class_type.default_value(fields[0]))
         self.assertIsNone(self.class_type.default_value(fields[1]))

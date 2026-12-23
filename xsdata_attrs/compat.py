@@ -1,11 +1,5 @@
-from typing import Any
-from typing import Dict
-from typing import Generic
-from typing import List
-from typing import Optional
-from typing import Tuple
-from typing import Type
-from typing import TypeVar
+from collections.abc import Iterator
+from typing import Any, Generic, TypeVar
 
 import attr
 from xsdata.exceptions import XmlContextError
@@ -27,11 +21,11 @@ class AnyElement:
         attributes: The element's key-value attribute mappings.
     """
 
-    qname: Optional[str] = attr.ib(default=None)
-    text: Optional[str] = attr.ib(default=None)
-    tail: Optional[str] = attr.ib(default=None)
-    children: List[object] = attr.ib(factory=list, metadata={"type": XmlType.WILDCARD})
-    attributes: Dict[str, str] = attr.ib(
+    qname: str | None = attr.ib(default=None)
+    text: str | None = attr.ib(default=None)
+    tail: str | None = attr.ib(default=None)
+    children: list[object] = attr.ib(factory=list, metadata={"type": XmlType.WILDCARD})
+    attributes: dict[str, str] = attr.ib(
         factory=dict, metadata={"type": XmlType.ATTRIBUTES}
     )
 
@@ -50,19 +44,19 @@ class DerivedElement(Generic[T]):
 
     qname: str = attr.ib()
     value: T = attr.ib()
-    type: Optional[str] = attr.ib(default=None)
+    type: str | None = attr.ib(default=None)
 
 
 class Attrs(ClassType):
     """The attrs class type."""
 
     @property
-    def any_element(self) -> Type:
+    def any_element(self) -> type:
         """Return the AnyElement used to bind wildcard element nodes."""
         return AnyElement
 
     @property
-    def derived_element(self) -> Type:
+    def derived_element(self) -> type:
         """Return the DerivedElement used to bind ambiguous element nodes."""
         return DerivedElement
 
@@ -82,10 +76,10 @@ class Attrs(ClassType):
         if not self.is_model(obj):
             raise XmlContextError(f"Type '{obj}' is not an attrs model.")
 
-    def get_fields(self, obj: Any) -> Tuple[Any, ...]:
+    def get_fields(self, obj: Any) -> Iterator[Any]:
         """Return the models fields in the correct mro ordering."""
         if not isinstance(obj, type):
-            return self.get_fields(type(obj))
+            obj = type(obj)
 
         # Emulate dataclasses fields ordering
         fields = {}
@@ -97,11 +91,9 @@ class Attrs(ClassType):
         for f in attr.fields(obj):
             fields[f.name] = f
 
-        return tuple(fields.values())
+        yield from fields.values()
 
-    def default_value(
-        self, field: attr.Attribute, default: Optional[Any] = None
-    ) -> Any:
+    def default_value(self, field: Any, default: Any | None = None) -> Any:
         """Return the default value or factory of the given model field."""
         res = field.default
         if res is attr.NOTHING:
@@ -112,7 +104,7 @@ class Attrs(ClassType):
 
         return res
 
-    def default_choice_value(self, choice: Dict) -> Any:
+    def default_choice_value(self, choice: dict) -> Any:
         """Return the default value or factory of the given model field choice."""
         factory = choice.get("factory")
         if callable(factory):
