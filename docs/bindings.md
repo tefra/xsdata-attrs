@@ -35,6 +35,7 @@ with the attrs context auto initialized.
 >>> from xsdata_attrs.bindings import JsonSerializer
 >>> from xsdata_attrs.bindings import UserXmlParser
 >>> from xsdata_attrs.bindings import TreeParser
+>>> from xsdata_attrs.bindings import TreeSerializer  # requires lxml
 >>> from xsdata_attrs.bindings import PycodeSerializer
 >>> from xsdata_attrs.bindings import DictDecoder
 >>> from xsdata_attrs.bindings import DictEncoder
