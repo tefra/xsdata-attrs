@@ -40,3 +40,18 @@ with the attrs context auto initialized.
 >>> from xsdata_attrs.bindings import DictDecoder
 >>> from xsdata_attrs.bindings import DictEncoder
 ```
+
+## SOAP Client
+
+The xsdata [client](https://xsdata.readthedocs.io/en/latest/codegen/wsdl_modeling/)
+binds dataclasses by default, so `Client.from_service` doesn't accept attrs models.
+Create the client with the attrs serializer instead, it uses the same context to parse
+the response.
+
+```python
+from xsdata.formats.dataclass.client import Client, Config
+from xsdata_attrs.bindings import XmlSerializer
+
+config = Config.from_service(CalculatorSoapAdd)
+client = Client(config=config, serializer=XmlSerializer())
+```

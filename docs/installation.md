@@ -15,7 +15,7 @@ pip install xsdata-attrs[cli,lxml,soap]
 ## From repository
 
 ```console
-pip install xsdata[cli,lxml] @ git+https://github.com/tefra/xsdata-attrs
+pip install "xsdata-attrs[cli,lxml] @ git+https://github.com/tefra/xsdata-attrs"
 ```
 
 ## Using conda
