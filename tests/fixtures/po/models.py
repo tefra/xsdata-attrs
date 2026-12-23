@@ -2,48 +2,48 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-import attr
+from attrs import define, field
 from xsdata.models.datatype import XmlDate
 
 __NAMESPACE__ = "foo"
 
 
-@attr.s(slots=True, kw_only=True)
+@define(kw_only=True)
 class Usaddress:
     class Meta:
         name = "USAddress"
 
-    name: str = attr.ib(
+    name: str = field(
         metadata={
             "type": "Element",
             "namespace": "foo",
         }
     )
-    street: str = attr.ib(
+    street: str = field(
         metadata={
             "type": "Element",
             "namespace": "foo",
         }
     )
-    city: str = attr.ib(
+    city: str = field(
         metadata={
             "type": "Element",
             "namespace": "foo",
         }
     )
-    state: str = attr.ib(
+    state: str = field(
         metadata={
             "type": "Element",
             "namespace": "foo",
         }
     )
-    zip: Decimal = attr.ib(
+    zip: Decimal = field(
         metadata={
             "type": "Element",
             "namespace": "foo",
         }
     )
-    country: str = attr.ib(
+    country: str = field(
         init=False,
         default="US",
         metadata={
@@ -52,18 +52,18 @@ class Usaddress:
     )
 
 
-@attr.s(slots=True, kw_only=True)
+@define(kw_only=True)
 class Comment:
     class Meta:
         name = "comment"
         namespace = "foo"
 
-    value: str = attr.ib()
+    value: str = field()
 
 
-@attr.s(slots=True, kw_only=True)
+@define(kw_only=True)
 class Items:
-    item: list[Items.Item] = attr.ib(
+    item: list[Items.Item] = field(
         factory=list,
         metadata={
             "type": "Element",
@@ -71,37 +71,37 @@ class Items:
         },
     )
 
-    @attr.s(slots=True, kw_only=True)
+    @define(kw_only=True)
     class Item:
-        product_name: str = attr.ib(
+        product_name: str = field(
             metadata={
                 "name": "productName",
                 "type": "Element",
                 "namespace": "foo",
             }
         )
-        quantity: int = attr.ib(
+        quantity: int = field(
             metadata={
                 "type": "Element",
                 "namespace": "foo",
                 "max_exclusive": 100,
             }
         )
-        usprice: Decimal = attr.ib(
+        usprice: Decimal = field(
             metadata={
                 "name": "USPrice",
                 "type": "Element",
                 "namespace": "foo",
             }
         )
-        comment: None | Comment = attr.ib(
+        comment: None | Comment = field(
             default=None,
             metadata={
                 "type": "Element",
                 "namespace": "foo",
             },
         )
-        ship_date: None | XmlDate = attr.ib(
+        ship_date: None | XmlDate = field(
             default=None,
             metadata={
                 "name": "shipDate",
@@ -109,7 +109,7 @@ class Items:
                 "namespace": "foo",
             },
         )
-        part_num: str = attr.ib(
+        part_num: str = field(
             metadata={
                 "name": "partNum",
                 "type": "Attribute",
@@ -118,36 +118,36 @@ class Items:
         )
 
 
-@attr.s(slots=True, kw_only=True)
+@define(kw_only=True)
 class PurchaseOrderType:
-    ship_to: Usaddress = attr.ib(
+    ship_to: Usaddress = field(
         metadata={
             "name": "shipTo",
             "type": "Element",
             "namespace": "foo",
         }
     )
-    bill_to: Usaddress = attr.ib(
+    bill_to: Usaddress = field(
         metadata={
             "name": "billTo",
             "type": "Element",
             "namespace": "foo",
         }
     )
-    comment: None | Comment = attr.ib(
+    comment: None | Comment = field(
         default=None,
         metadata={
             "type": "Element",
             "namespace": "foo",
         },
     )
-    items: Items = attr.ib(
+    items: Items = field(
         metadata={
             "type": "Element",
             "namespace": "foo",
         }
     )
-    order_date: None | XmlDate = attr.ib(
+    order_date: None | XmlDate = field(
         default=None,
         metadata={
             "name": "orderDate",
@@ -156,7 +156,7 @@ class PurchaseOrderType:
     )
 
 
-@attr.s(slots=True, kw_only=True)
+@define(kw_only=True)
 class PurchaseOrder(PurchaseOrderType):
     class Meta:
         name = "purchaseOrder"
