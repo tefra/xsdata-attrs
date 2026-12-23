@@ -2,9 +2,10 @@
 
 ## Why attrs?
 
-Attrs is the original python data class without boilerplate with a huge following. It
-comes with features not found in the stdlib dataclasses, like keyword only arguments and
-slotted classes, that won't be available until Python 3.10
+[attrs](https://www.attrs.org) is the original library for Python classes without
+boilerplate, and it offers things the standard dataclasses don't, like validators and
+converters. The plugin generates models with `attrs.define` and `attrs.field`, and binds
+them to XML and JSON documents.
 
-It's so similar to dataclasses that also makes it the perfect candidate to test the
-xsdata's plugin hooks.
+It's so similar to dataclasses that it's also the perfect candidate to test the xsdata
+plugin hooks.

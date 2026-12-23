@@ -6,7 +6,7 @@ are available. You only need to specify **attrs** as the output format
 ## Example from Schema
 
 ```console
-$ xsdata tests/fixtures/schemas/po.xsd --output attrs --package tests.fixtures.po.models --structure-style single-package
+$ xsdata generate tests/fixtures/schemas/po.xsd --output attrs --package tests.fixtures.po.models --structure-style single-package
 Parsing schema po.xsd
 Compiling schema po.xsd
 Builder: 6 main and 1 inner classes
@@ -19,7 +19,7 @@ Generating package: tests.fixtures.po.models
 ## Example with config
 
 ```console
-$ xsdata tests/fixtures/schemas/po.xsd --config tests/fixtures/attrs.conf.xml
+$ xsdata generate tests/fixtures/schemas/po.xsd --config tests/fixtures/attrs.conf.xml
 Parsing schema po.xsd
 Compiling schema po.xsd
 Builder: 6 main and 1 inner classes
@@ -38,3 +38,16 @@ Generating package: tests.fixtures.po.models
 ```python
 --8<-- "tests/fixtures/po/models.py"
 ```
+
+## Differences from attrs defaults
+
+The generator follows the xsdata format options, even where `attrs.define` has a
+different default.
+
+- `attrs.define` creates slotted classes. The models have `slots=False` unless you
+  generate them with `--slots`.
+- The models don't support `<` or `>` comparisons unless you generate them with
+  `--order`.
+
+A field named `define` is renamed to `define_value`, because it would hide the decorator
+of the inner classes. The XML name stays the same.
