@@ -1,3 +1,5 @@
+import subprocess
+import sys
 from datetime import datetime
 from operator import attrgetter
 from unittest import TestCase
@@ -17,6 +19,17 @@ class AttrsTests(TestCase):
 
     def test_class_type(self):
         self.assertIsInstance(self.class_type, Attrs)
+
+    def test_import_compat_first(self):
+        script = (
+            "import xsdata_attrs.compat\n"
+            "from xsdata.formats.dataclass.compat import class_types\n"
+            "print(type(class_types.get_type('attrs')).__name__)"
+        )
+        result = subprocess.run(
+            [sys.executable, "-c", script], capture_output=True, text=True, check=True
+        )
+        self.assertEqual("Attrs\n", result.stdout)
 
     def test_property_any_element(self):
         self.assertIs(self.class_type.any_element, AnyElement)

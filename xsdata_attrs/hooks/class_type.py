@@ -1,5 +1,1 @@
-from xsdata.formats.dataclass.compat import class_types
-
-from xsdata_attrs.compat import Attrs
-
-class_types.register("attrs", Attrs())
+import xsdata_attrs.compat  # noqa: F401 registers the attrs class type
