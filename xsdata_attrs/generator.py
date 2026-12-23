@@ -1,4 +1,3 @@
-from xsdata.codegen.models import Attr, Class
 from xsdata.formats.dataclass.filters import Filters
 from xsdata.formats.dataclass.generator import DataclassGenerator
 from xsdata.models.config import GeneratorConfig, OutputFormat
@@ -23,30 +22,32 @@ class AttrsGenerator(DataclassGenerator):
 
 class AttrsFilters(Filters):
     FACTORY_KEY = "factory"
-    DEFAULT_KEY = "default"
 
     @classmethod
-    def build_class_annotation(cls, format: OutputFormat) -> str:
+    def build_class_annotation(cls, fmt: OutputFormat) -> str:
         """Build the class annotations."""
-        result = super().build_class_annotation(format)
-        result = result.replace("unsafe_hash=", "hash=")
-        result = result.replace("@dataclass", "@attr.s")
-        return result
+        result = super().build_class_annotation(fmt).replace("@dataclass", "@define")
+        # attrs.define enables slots by default, xsdata doesn't
+        if fmt.slots:
+            return result.replace("slots=True, ", "")
 
-    def field_definition(
-        self,
-        obj: Class,
-        attr: Attr,
-        parent_namespace: str | None,
-    ) -> str:
-        """Return the field definition with any extra metadata."""
-        result = super().field_definition(obj, attr, parent_namespace)
-        return result.replace("field(", "attr.ib(")
+        return result.replace("kw_only=True", "slots=False, kw_only=True")
+
+    def field_name(self, name: str, class_name: str) -> str:
+        """Field name filter.
+
+        Suffix the `define` name, it shadows the decorator of the inner classes.
+        """
+        result = super().field_name(name, class_name)
+        if result == "define":
+            return super().field_name(f"{name}_{self.field_safe_prefix}", class_name)
+
+        return result
 
     @classmethod
     def build_import_patterns(cls) -> dict[str, dict]:
         """Build import search patterns."""
-        patterns = {"attr": {"__module__": [" attr.ib", "@attr.s"]}}
-        patterns.update(super().build_import_patterns())
-
-        return patterns
+        patterns = super().build_import_patterns()
+        del patterns["dataclasses"]
+        attrs = {"define": ["@define"], "field": [" = field("]}
+        return {"attrs": attrs, **patterns}

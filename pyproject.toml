@@ -30,7 +30,7 @@ classifiers = [
 keywords = ["xsd", "wsdl", "schema", "dtd", "binding", "xml", "json", "dataclasses", "generator", "cli", "attrs"]
 requires-python = ">=3.11"
 dependencies = [
-    "attrs>=19.2.0",
+    "attrs>=22.2.0",
     "xsdata>=26.11",
 ]
 dynamic = ["version"]
