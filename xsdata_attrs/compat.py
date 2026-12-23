@@ -78,18 +78,13 @@ class Attrs(ClassType):
 
     def get_fields(self, obj: Any) -> Iterator[Any]:
         """Return the models fields in the correct mro ordering."""
-        if not isinstance(obj, type):
-            obj = type(obj)
+        clazz = obj if isinstance(obj, type) else type(obj)
 
         # Emulate dataclasses fields ordering
-        result = {}
-        for b in obj.__mro__[-1:0:-1]:
-            if self.is_model(b):
-                for f in self.get_fields(b):
-                    result[f.name] = f
-
-        for f in fields(obj):
-            result[f.name] = f
+        result: dict[str, Any] = {}
+        for base in reversed(clazz.__mro__):
+            if has(base):
+                result.update((f.name, f) for f in fields(base))
 
         yield from result.values()
 
