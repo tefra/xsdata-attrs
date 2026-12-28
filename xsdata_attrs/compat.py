@@ -62,7 +62,10 @@ class Attrs(ClassType):
 
     def is_model(self, obj: Any) -> bool:
         """Return whether the given value is binding model."""
-        return has(obj if isinstance(obj, type) else type(obj))
+        clazz = obj if isinstance(obj, type) else type(obj)
+
+        # With slots, attrs creates a new class and marks the one it replaces
+        return has(clazz) and "__attrs_base_of_slotted__" not in clazz.__dict__
 
     def verify_model(self, obj: Any):
         """Verify the given value is a binding model.
