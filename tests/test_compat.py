@@ -4,6 +4,7 @@ from datetime import datetime
 from operator import attrgetter
 from unittest import TestCase
 
+from attrs import define
 from xsdata.exceptions import XmlContextError
 from xsdata.formats.dataclass.compat import class_types
 
@@ -42,6 +43,24 @@ class AttrsTests(TestCase):
         self.assertTrue(self.class_type.is_model(obj))
         self.assertTrue(self.class_type.is_model(AnyElement))
         self.assertFalse(self.class_type.is_model(XmlContext))
+
+    def test_is_model_with_slots(self):
+        @define(slots=True)
+        class Shape:
+            pass
+
+        class Circle(Shape):
+            pass
+
+        latest = define(slots=True)(Circle)
+
+        class Plain(latest):
+            pass
+
+        self.assertIsNot(Circle, latest)
+        self.assertFalse(self.class_type.is_model(Circle))
+        self.assertTrue(self.class_type.is_model(latest))
+        self.assertTrue(self.class_type.is_model(Plain))
 
     def test_verify_model(self):
         obj = AnyElement()
