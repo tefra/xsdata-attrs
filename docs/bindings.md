@@ -28,17 +28,13 @@ For convenience this plugin comes with subclasses for all the xsdata binding mod
 with the attrs context auto initialized.
 
 ```python
->>> from xsdata_attrs.bindings import XmlContext
->>> from xsdata_attrs.bindings import XmlParser
->>> from xsdata_attrs.bindings import XmlSerializer
->>> from xsdata_attrs.bindings import JsonParser
->>> from xsdata_attrs.bindings import JsonSerializer
->>> from xsdata_attrs.bindings import UserXmlParser
->>> from xsdata_attrs.bindings import TreeParser
+>>> from xsdata_attrs.bindings import XmlParser, XmlSerializer
+>>> from xsdata_attrs.bindings import JsonParser, JsonSerializer
+>>> from xsdata_attrs.bindings import DictDecoder, DictEncoder
+>>> from xsdata_attrs.bindings import PycodeSerializer, TreeParser, UserXmlParser
 >>> from xsdata_attrs.bindings import TreeSerializer  # requires lxml
->>> from xsdata_attrs.bindings import PycodeSerializer
->>> from xsdata_attrs.bindings import DictDecoder
->>> from xsdata_attrs.bindings import DictEncoder
+>>> from xsdata_attrs.bindings import ParserConfig, SerializerConfig, XmlContext
+>>> from xsdata_attrs.bindings import AnyElement, DerivedElement
 ```
 
 ## SOAP Client
