@@ -50,4 +50,5 @@ different default.
   `--order`.
 
 A field named `define` is renamed to `define_value`, because it would hide the decorator
-of the inner classes. The XML name stays the same.
+of the inner classes. With the `originalCase` naming convention, a class named `define`
+becomes `define_type`. The XML names stay the same.

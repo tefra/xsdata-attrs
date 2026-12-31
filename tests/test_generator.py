@@ -12,6 +12,7 @@ from xsdata.utils.testing import (
     FactoryTestCase,
     load_class,
 )
+from xsdata.utils.text import original_case
 
 from xsdata_attrs.bindings import XmlParser, XmlSerializer
 from xsdata_attrs.generator import AttrsFilters
@@ -102,6 +103,10 @@ class AttrsFiltersTests(FactoryTestCase):
             "@define(unsafe_hash=True, frozen=True, kw_only=True)",
             AttrsFilters.build_class_annotation(fmt),
         )
+
+    def test_class_name(self):
+        self.filters.class_case = original_case
+        self.assertEqual("define_type", self.filters.class_name("define"))
 
     def test_field_definition_keeps_the_metadata_values(self):
         self.filters.docstring_style = DocstringStyle.ACCESSIBLE
