@@ -1,8 +1,7 @@
 site_name: "xsdata-attrs"
 site_url: https://xsdata-attrs.readthedocs.io/
 site_description: >-
-  xsData is a complete data binding library for python allowing developers to
-  access and use XML and JSON documents as simple objects rather than using DOM.
+  Generate attrs classes from XML schemas, and read and write XML and JSON with them.
 repo_name: tefra/xsdata-attrs
 repo_url: https://github.com/tefra/xsdata-attrs
 edit_uri: edit/main/docs/
