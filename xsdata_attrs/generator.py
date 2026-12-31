@@ -33,6 +33,17 @@ class AttrsFilters(Filters):
 
         return result.replace("kw_only=True", "slots=False, kw_only=True")
 
+    def class_name(self, name: str) -> str:
+        """Class name filter.
+
+        Suffix the `define` name, it shadows the decorator of the next classes.
+        """
+        result = super().class_name(name)
+        if result == "define":
+            return super().class_name(f"{name}_{self.class_safe_prefix}")
+
+        return result
+
     def field_name(self, name: str, class_name: str) -> str:
         """Field name filter.
 
