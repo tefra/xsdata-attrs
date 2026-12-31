@@ -3,7 +3,7 @@
 ## Using pip
 
 ```console
-pip install xsdata-attrs[cli,lxml,soap]
+pip install "xsdata-attrs[cli,lxml,soap]"
 ```
 
 !!! hint

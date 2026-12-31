@@ -1,65 +1,83 @@
-[![image](https://github.com/tefra/xsdata-attrs/raw/main/docs/logo.svg)](https://xsdata-attrs.readthedocs.io/)
+# xsdata-attrs: attrs classes for your XML
 
-# xsdata powered by attrs!
+[![Tests](https://github.com/tefra/xsdata-attrs/workflows/tests/badge.svg)](https://github.com/tefra/xsdata-attrs/actions)
+[![Coverage](https://codecov.io/gh/tefra/xsdata-attrs/branch/main/graph/badge.svg)](https://codecov.io/gh/tefra/xsdata-attrs)
+[![PyPI](https://img.shields.io/pypi/v/xsdata-attrs.svg)](https://pypi.org/project/xsdata-attrs/)
+[![Python versions](https://img.shields.io/pypi/pyversions/xsdata-attrs.svg)](https://pypi.org/project/xsdata-attrs/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/tefra/xsdata-attrs/blob/main/LICENSE)
 
-[![image](https://github.com/tefra/xsdata-attrs/workflows/tests/badge.svg)](https://github.com/tefra/xsdata-attrs/actions)
-[![image](https://readthedocs.org/projects/xsdata-attrs/badge)](https://xsdata-attrs.readthedocs.io/)
-[![image](https://codecov.io/gh/tefra/xsdata-attrs/branch/main/graph/badge.svg)](https://codecov.io/gh/tefra/xsdata-attrs)
-[![image](https://www.codefactor.io/repository/github/tefra/xsdata-attrs/badge)](https://www.codefactor.io/repository/github/tefra/xsdata-attrs)
-[![image](https://img.shields.io/pypi/pyversions/xsdata-attrs.svg)](https://pypi.org/pypi/xsdata-attrs/)
-[![image](https://img.shields.io/pypi/v/xsdata-attrs.svg)](https://pypi.org/pypi/xsdata-attrs/)
+Generate [attrs](https://www.attrs.org/) classes from XML schemas, and read and write
+XML and JSON with them.
 
----
+This is a plugin for [xsdata](https://github.com/tefra/xsdata). It also generates the
+classes from WSDL and DTD files, or from your XML and JSON documents.
 
-xsData is a complete data binding library for python allowing developers to access and
-use XML and JSON documents as simple objects rather than using DOM.
+## Getting started
 
-Now powered by attrs!
+Install the plugin and generate the classes of a schema, from a file or a URL:
 
 ```console
-$ xsdata generate tests/fixtures/schemas/po.xsd --output attrs
-Parsing schema po.xsd
-Compiling schema po.xsd
-Builder: 6 main and 1 inner classes
-Analyzer input: 6 main and 1 inner classes
-Analyzer output: 5 main and 1 inner classes
-Generating package: init
-Generating package: generated.po
+$ pip install "xsdata-attrs[cli,lxml]"
+$ xsdata generate https://raw.githubusercontent.com/tefra/xsdata/main/tests/fixtures/xsd/books/schema.xsd --package books --output attrs
 ```
+
+You get attrs classes, shortened here:
 
 ```python
 @define(slots=False, kw_only=True)
-class PurchaseOrderType:
-    ship_to: Usaddress = field(
-        metadata={
-            "name": "shipTo",
-            "type": "Element",
-            "namespace": "foo",
-        }
-    )
-    bill_to: Usaddress = field(
-        metadata={
-            "name": "billTo",
-            "type": "Element",
-            "namespace": "foo",
-        }
-    )
-    ...
+class BookForm:
+    author: str = field(...)
+    title: str = field(...)
+    genre: str = field(...)
+    price: float = field(...)
+    pub_date: XmlDate = field(...)
+    review: str = field(...)
+    id: str | None = field(...)
+    lang: str = field(...)
 ```
 
-```console
+Read a document, change it and write it again:
 
->>> from generated import PurchaseOrder
->>> from xsdata_attrs.bindings import XmlParser
->>>
->>> parser = XmlParser()
->>> order = parser.parse("tests/fixtures/schemas/po.xml", PurchaseOrder)
->>> order.bill_to
-Usaddress(name='Robert Smith', street='8 Oak Avenue', city='Old Town', state='PA', zip=Decimal('95819'), country='US')
->>> order.order_date
-XmlDate(1999, 10, 20)
+```python
+from books import Books
+from xsdata_attrs.bindings import XmlParser, XmlSerializer
 
+xml = """
+<b:books xmlns:b="urn:books">
+  <book id="bk001">
+    <author>Hightower, Kim</author>
+    <title>The First Book</title>
+    <genre>Fiction</genre>
+    <price>44.95</price>
+    <pub_date>2000-10-01</pub_date>
+    <review>An amazing story of nothing.</review>
+  </book>
+</b:books>"""
+
+books = XmlParser().from_string(xml.strip(), Books)
+print(books.book[0].title, books.book[0].price)
+# The First Book 44.95
+
+books.book[0].price = 39.95
+print(XmlSerializer().render(books, ns_map={"b": "urn:books"}))
 ```
+
+## Next steps
+
+- [All the ways to generate classes](https://xsdata.readthedocs.io/en/latest/codegen/intro/),
+  and the
+  [options for the generated code](https://xsdata.readthedocs.io/en/latest/codegen/config/)
+- [Parsers, serializers and the SOAP client](https://xsdata-attrs.readthedocs.io/en/latest/bindings/)
+- [What is different from the attrs defaults](https://xsdata-attrs.readthedocs.io/en/latest/codegen/#differences-from-attrs-defaults)
+- [Convert XML to JSON](https://xsdata.readthedocs.io/en/latest/guides/xml_to_json/) and
+  [other guides](https://xsdata.readthedocs.io/en/latest/guides/model_methods/)
+
+## Tested with real standards
+
+Every commit is checked against the
+[W3C XML Schema 1.1 test suite](https://github.com/tefra/xsdata-w3c-tests) and against
+[real-world standards](https://xsdata.readthedocs.io/en/latest/samples/) like NeTEx,
+SIRI, UBL, HL7 CDA, AUTOSAR and BPMN.
 
 ## Changelog: 24.5 (2024-05-08)
 
