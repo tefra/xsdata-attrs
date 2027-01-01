@@ -31,7 +31,7 @@ keywords = ["xsd", "wsdl", "schema", "dtd", "binding", "xml", "json", "dataclass
 requires-python = ">=3.11"
 dependencies = [
     "attrs>=22.2.0",
-    "xsdata>=26.11",
+    "xsdata>=26.12",
 ]
 dynamic = ["version"]
 
@@ -52,15 +52,15 @@ Changelog = "https://xsdata-attrs.readthedocs.io/en/latest/changelog/"
 xsdata_attrs = "xsdata_attrs.hooks.class_type"
 
 [project.optional-dependencies]
-cli = ["xsdata[cli]>=26.11"]
+cli = ["xsdata[cli]>=26.12"]
 docs = [
     "mkdocs<2",
     "mkdocs-material",
     "mkdocs-minify-plugin",
     "mkdocstrings[python]",
 ]
-lxml = ["xsdata[lxml]>=26.11"]
-soap = ["xsdata[soap]>=26.11"]
+lxml = ["xsdata[lxml]>=26.12"]
+soap = ["xsdata[soap]>=26.12"]
 test = [
     "lxml",
     "pre-commit",
