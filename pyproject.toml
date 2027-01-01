@@ -7,7 +7,7 @@ include = ["xsdata_attrs*"]
 
 [project]
 name = "xsdata_attrs"
-description = "Generate attrs classes from XML schemas, and read and write XML and JSON with them"
+description = "Generate attrs classes from XSD, WSDL, DTD, XML and JSON files, with parsers and serializers"
 authors = [{name = "Christodoulos Tsoulloftas", email = "chris@komposta.net"}]
 license = "MIT"
 license-files = ["LICENSE"]
