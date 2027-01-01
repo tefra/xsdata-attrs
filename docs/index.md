@@ -6,6 +6,3 @@
 boilerplate, and it offers things the standard dataclasses don't, like validators and
 converters. The plugin generates models with `attrs.define` and `attrs.field`, and binds
 them to XML and JSON documents.
-
-It's so similar to dataclasses that it's also the perfect candidate to test the xsdata
-plugin hooks.
