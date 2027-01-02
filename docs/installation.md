@@ -1,3 +1,8 @@
+---
+title: Install xsdata-attrs with pip or conda
+description: Install xsdata-attrs with the extras for the code generator, lxml and SOAP.
+---
+
 # Installation
 
 ## Using pip

@@ -1,3 +1,10 @@
+---
+title: Parse XML and JSON into attrs classes
+description:
+  Read and write XML and JSON with attrs classes, and call SOAP services with typed
+  requests and responses.
+---
+
 # Data Bindings
 
 All the xsdata
@@ -45,9 +52,17 @@ Create the client with the attrs serializer instead, it uses the same context to
 the response.
 
 ```python
+from calculator import Add, CalculatorSoapAdd, CalculatorSoapAddInput
 from xsdata.formats.dataclass.client import Client, Config
 from xsdata_attrs.bindings import XmlSerializer
 
 config = Config.from_service(CalculatorSoapAdd)
 client = Client(config=config, serializer=XmlSerializer())
+
+body = CalculatorSoapAddInput.Body(add=Add(int_a=3, int_b=4))
+response = client.send(CalculatorSoapAddInput(body=body))
+response.body.add_response.add_result
+# 7
 ```
+
+The `calculator` package is [generated from the WSDL](codegen.md#example-from-wsdl).
