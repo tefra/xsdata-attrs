@@ -1,3 +1,10 @@
+---
+title: Generate attrs classes from an XSD or WSDL
+description:
+  Generate attrs classes from an XML schema or a WSDL with the xsdata command, with an
+  example config and the generated code.
+---
+
 # Code Generation
 
 All the xsdata [cli](https://xsdata.readthedocs.io/en/latest/codegen/intro/) features
@@ -15,6 +22,14 @@ Analyzer output: 5 main and 1 inner classes
 Generating package: init
 Generating package: tests.fixtures.po.models
 ```
+
+## Example from WSDL
+
+```console
+$ xsdata generate http://www.dneonline.com/calculator.asmx?WSDL --output attrs --package calculator
+```
+
+To call the service, see [SOAP Client](bindings.md#soap-client).
 
 ## Example with config
 

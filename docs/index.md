@@ -1,3 +1,10 @@
+---
+title: Generate attrs classes from XML schemas
+description:
+  Generate attrs classes from XSD, WSDL, DTD, XML or JSON files with xsdata, and use
+  them to read and write XML and JSON.
+---
+
 --8<-- "./README.md"
 
 ## Why attrs?
